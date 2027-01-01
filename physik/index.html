@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physik- &amp; Simulations-Video-Studio (9:16 – 0 CHF)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel">
+      <h1>🎬 Physik-Video-Studio</h1>
+      <p class="lead">Erstelle virale <strong>9:16-Kurzvideos (1080×1920)</strong> für TikTok, YouTube Shorts &amp; Reels – direkt im Browser, <strong>0 CHF</strong>, keine Installation.</p>
+
+      <label class="field">
+        <span>Format / Simulation</span>
+        <select id="mode">
+          <option value="bouncing">Bouncing Ball – wird schneller &amp; grösser</option>
+          <option value="rings">Ausbruch-Challenge – sprengt 6 Ringe</option>
+          <option value="battle">100 Bälle Battle-Arena (Letzter gewinnt)</option>
+          <option value="race">Bar-Chart Race (Top 6 Balken-Rennen)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Headline oben im Video (Hook)</span>
+        <input id="hook-text" type="text" value="Wann sprengt der Ball den Ring? 🤯" />
+      </label>
+
+      <label class="field">
+        <span>Untertitel / Call-to-Action</span>
+        <input id="cta-text" type="text" value="Schau bis zum Ende! 🔥" />
+      </label>
+
+      <div class="row-2">
+        <label class="field">
+          <span>Videolänge (Sek.)</span>
+          <input id="duration" type="number" min="8" max="60" value="18" />
+        </label>
+        <label class="field">
+          <span>Farb-Theme</span>
+          <select id="theme">
+            <option value="neon">Neon Cyber</option>
+            <option value="sunset">Sunset Fire</option>
+            <option value="emerald">Matrix Mint</option>
+            <option value="gold">Royal Gold</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="toggle">
+        <input id="sound-on" type="checkbox" checked />
+        <span>Musik-/Bounce-Sounds im Video aufnehmen</span>
+      </label>
+
+      <div class="btns">
+        <button id="btn-preview" class="btn btn-secondary">↻ Vorschau neu starten</button>
+        <button id="btn-record" class="btn btn-primary">⏺ Video aufnehmen &amp; speichern</button>
+        <button id="btn-stop" class="btn btn-danger hidden">⏹ Aufnahme stoppen &amp; laden</button>
+      </div>
+
+      <div id="status" class="status">Bereit. Klicke auf „Video aufnehmen &amp; speichern“.</div>
+
+      <div class="caption-box">
+        <h3>📝 Fertiger Post-Text &amp; Hashtags</h3>
+        <textarea id="caption" readonly rows="4"></textarea>
+        <button id="btn-copy-caption" class="btn btn-ghost">📋 Post-Text kopieren</button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="phone-frame">
+        <canvas id="canvas" width="1080" height="1920"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

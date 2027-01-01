@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz-Short-Fabrik (9:16 – 0 CHF)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="panel">
+      <h1>🧠 Quiz-Short-Fabrik</h1>
+      <p class="lead">Erstelle fertige <strong>9:16-Quiz-Videos (1080×1920)</strong> mit Countdown, Soundeffekten &amp; Antwort-Reveal – komplett ohne Installation.</p>
+
+      <label class="field">
+        <span>Quiz-Kategorie</span>
+        <select id="pack">
+          <option value="swiss">🇨🇭 Schweizerdeutsch vs. Hochdeutsch</option>
+          <option value="general">🧠 Allgemeinwissen – Schaffst du alle 3?</option>
+          <option value="emoji">🔥 Emoji-Rätsel (Errate den Film!)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Hook-Titel im Video</span>
+        <input id="hook-text" type="text" />
+      </label>
+
+      <div class="row-2">
+        <label class="field">
+          <span>Fragen pro Video</span>
+          <select id="q-count">
+            <option value="3" selected>3 Fragen (~18s)</option>
+            <option value="4">4 Fragen (~24s)</option>
+            <option value="5">5 Fragen (~30s)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Bedenkzeit (Sek.)</span>
+          <input id="think-sec" type="number" min="3" max="8" value="4" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Farb-Stil</span>
+        <select id="theme">
+          <option value="purple">Viral Purple</option>
+          <option value="swiss">Swiss Red</option>
+          <option value="ocean">Electric Blue</option>
+          <option value="gold">Dark Gold</option>
+        </select>
+      </label>
+
+      <label class="toggle">
+        <input id="sound-on" type="checkbox" checked />
+        <span>Tick-Tack &amp; Ding-Sound im Video aufnehmen</span>
+      </label>
+
+      <div class="btns">
+        <button id="btn-shuffle" class="btn btn-secondary">🎲 Neue Fragen mischen</button>
+        <button id="btn-record" class="btn btn-primary">⏺ Quiz-Video aufnehmen &amp; speichern</button>
+      </div>
+
+      <div id="status" class="status">Bereit. Mit „Neue Fragen mischen“ bekommst du sofort ein neues Video!</div>
+
+      <div class="caption-box">
+        <h3>📝 Fertiger Post-Text &amp; Hashtags</h3>
+        <textarea id="caption" readonly rows="4"></textarea>
+        <button id="btn-copy-caption" class="btn btn-ghost">📋 Post-Text kopieren</button>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="phone-frame">
+        <canvas id="canvas" width="1080" height="1920"></canvas>
+      </div>
+    </main>
+  </div>
+
+  <script src="packs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
